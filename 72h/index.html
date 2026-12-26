@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora del kit de 72 horas | Nunca Ocurrió</title>
+<meta name="description" content="Calcula el agua y la comida que necesita tu hogar para 72 horas, comprueba qué te falta y descarga gratis la guía y la checklist.">
+<meta name="theme-color" content="#090916">
+<link rel="canonical" href="https://nuncaocurrio.github.io/72h/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Nunca Ocurrió">
+<meta property="og:title" content="¿Tienes lo necesario para 72 horas?">
+<meta property="og:description" content="Calcula gratis tu reserva de agua y comida y comprueba qué te falta.">
+<meta property="og:url" content="https://nuncaocurrio.github.io/72h/">
+<meta property="og:image" content="https://nuncaocurrio.github.io/72h/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png" type="image/png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="ancho">
+    <div class="marca">
+      <img src="logo.webp" alt="Logotipo de Nunca Ocurrió" width="140" height="140">
+      <div><span class="nombre">NUNCA OCURRIÓ</span><span class="lema">Pero... ¿y si ocurriera?</span></div>
+    </div>
+    <p class="etiqueta">PROYECTO 72H · HERRAMIENTA GRATUITA</p>
+    <h1>No vivas con miedo.<br><span>Vive preparado.</span></h1>
+    <p>Descubre en segundos qué suministros necesita tu hogar y cuánto te falta para completar tu reserva de emergencia.</p>
+  </div>
+</header>
+
+<main class="ancho">
+  <div class="columnas">
+    <section class="panel">
+      <h2>01 / Configura tu hogar</h2>
+      <p class="nota">Elige tu objetivo de autonomía.</p>
+      <div class="plazos" role="group" aria-label="Días de autonomía">
+        <button type="button" data-dias="1" aria-pressed="false">24 horas</button>
+        <button type="button" data-dias="3" aria-pressed="true">72 horas</button>
+        <button type="button" data-dias="7" aria-pressed="false">7 días</button>
+        <button type="button" data-dias="14" aria-pressed="false">14 días</button>
+      </div>
+      <div class="rejilla">
+        <div class="campo">
+          <label for="personas">Personas</label>
+          <div class="contador">
+            <button type="button" data-paso="-1" aria-label="Quitar persona">−</button>
+            <input id="personas" type="number" inputmode="numeric" min="1" max="100" value="2">
+            <button type="button" data-paso="1" aria-label="Añadir persona">+</button>
+          </div>
+        </div>
+        <div class="campo"><label for="dias">Días de autonomía</label><input id="dias" type="number" inputmode="numeric" min="1" max="30" value="3"></div>
+        <div class="campo"><label for="litros">Agua potable por persona y día (L)</label><input id="litros" type="number" inputmode="decimal" min="2" max="30" step="0.5" value="2"></div>
+        <div class="campo"><label for="extra">Agua adicional del hogar por día (L)</label><input id="extra" type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="0"></div>
+        <div class="campo"><label for="mascotas">Mascotas</label><input id="mascotas" type="number" inputmode="numeric" min="0" max="100" value="0"></div>
+        <div class="campo"><label for="aguaMascotas">Agua diaria de todas las mascotas (L)</label><input id="aguaMascotas" type="number" inputmode="decimal" min="0" max="1000" step="0.1" value="0"></div>
+        <div class="campo"><label for="aguaCasa">Agua disponible en casa (L)</label><input id="aguaCasa" type="number" inputmode="decimal" min="0" max="10000" step="0.5" value="0"></div>
+        <div class="campo"><label for="comidas">Comidas por persona y día (planificación)</label><input id="comidas" type="number" inputmode="numeric" min="1" max="10" value="3"></div>
+        <div class="campo"><label for="racionesCasa">Raciones de comida ya disponibles</label><input id="racionesCasa" type="number" inputmode="numeric" min="0" max="10000" value="0"></div>
+      </div>
+      <p class="nota">2 L es una referencia básica de agua potable de la Comunidad de Madrid. Añade agua para cocinar, higiene, calor, necesidades médicas y animales. Las raciones son una unidad de planificación, no una recomendación nutricional.</p>
+    </section>
+
+    <section class="panel">
+      <h2>02 / Tu plan personalizado</h2>
+      <p class="nota">Los resultados se actualizan automáticamente.</p>
+      <div class="rejilla">
+        <div class="dato">Agua potable para personas<strong id="rPersonas"></strong></div>
+        <div class="dato">Agua total planificada<strong id="rAgua"></strong></div>
+        <div class="dato">Agua pendiente de almacenar<strong id="rAguaFalta"></strong></div>
+        <div class="dato">Botellas de 1,5 L pendientes<strong id="rBotellas"></strong></div>
+        <div class="dato">Raciones de comida totales<strong id="rRaciones"></strong></div>
+        <div class="dato">Raciones pendientes<strong id="rRacionesFalta"></strong></div>
+      </div>
+      <p><strong id="textoAgua"></strong></p>
+      <div class="barra" role="progressbar" aria-labelledby="textoAgua" aria-valuemin="0" aria-valuemax="100"><span id="barraAgua"></span></div>
+      <p><strong id="textoComida"></strong></p>
+      <div class="barra" role="progressbar" aria-labelledby="textoComida" aria-valuemin="0" aria-valuemax="100"><span id="barraComida"></span></div>
+      <p id="avisoMascotas" class="aviso" role="status"></p>
+      <p id="avisoExtra" class="aviso"></p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>03 / ¿Tienes lo esencial?</h2>
+    <p class="nota">Marca lo que ya tienes preparado. Esta lista es orientativa y no certifica que estés a salvo.</p>
+    <ul class="lista">
+      <li><label><input type="checkbox" id="c1">Agua potable y reserva adicional para cocina e higiene</label></li>
+      <li><label><input type="checkbox" id="c2">Alimentos sin refrigeración y abrelatas manual</label></li>
+      <li><label><input type="checkbox" id="c3">Linterna, pilas y radio</label></li>
+      <li><label><input type="checkbox" id="c4">Batería externa cargada y cables</label></li>
+      <li><label><input type="checkbox" id="c5">Botiquín y medicación habitual</label></li>
+      <li><label><input type="checkbox" id="c6">Efectivo, documentos y llaves</label></li>
+      <li><label><input type="checkbox" id="c7">Ropa, higiene y necesidades de mascotas</label></li>
+      <li><label><input type="checkbox" id="c8">Plan familiar y mochila ligera de evacuación</label></li>
+    </ul>
+    <p><strong id="marcadas" role="status"></strong></p>
+    <h3>Resumen de tu plan</h3>
+    <p id="resumen"></p>
+    <div class="acciones">
+      <button type="button" id="imprimir">Imprimir / guardar PDF</button>
+      <button type="button" class="secundario" id="copiar">Copiar mi plan</button>
+      <button type="button" class="secundario" id="restablecer">Restablecer</button>
+    </div>
+    <p id="estado" class="nota" role="status"></p>
+  </section>
+
+  <section class="panel" id="recursos">
+    <h2>04 / Recursos gratuitos</h2>
+    <div class="recursos">
+      <article>
+        <h3>Checklist rápida</h3>
+        <p>PDF de una página A4 para imprimir y revisar tus suministros.</p>
+        <a class="descarga" href="descargas/checklist-kit-72-horas-nunca-ocurrio.pdf" download>Descargar checklist ↓</a>
+      </article>
+      <article>
+        <h3>Guía completa Proyecto 72H</h3>
+        <p>PDF de diez páginas con recomendaciones y un plan familiar que puedes rellenar.</p>
+        <a class="descarga" href="descargas/guia-kit-72-horas-nunca-ocurrio.pdf" download>Descargar guía completa ↓</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Fuentes y seguridad</h2>
+    <p>Consulta las recomendaciones de <a href="https://www.comunidad.madrid/seguridad-emergencias-asem-112/kit-emergencias-preparate-emergencia">ASEM 112 / Comunidad de Madrid</a> y <a href="https://www.proteccioncivil.es/">Protección Civil</a>. Actualización: 26/12/2026.</p>
+    <p>Las cifras son orientativas. Sigue las instrucciones oficiales, no cruces corrientes de agua y no uses generadores ni barbacoas en interiores. Llama al 112 ante una emergencia real.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Los cálculos se hacen en tu navegador. Lo que escribes se guarda solo en este dispositivo y no se envía a ningún servidor.</p>
+  <p>Herramienta gratuita e independiente de <a href="https://www.youtube.com/@NuncaOcurrioOficial">Nunca Ocurrió en YouTube</a>.</p>
+</footer>
+<script src="calculadora.js"></script>
+</body>
+</html>
